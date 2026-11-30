@@ -41,20 +41,21 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --radius: 6px;
   --line: 24px;
+  --stamp-blend: multiply;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #0F1411; --sheet: #161D19; --sheet-2: #1C2520; --ink: #E2E9E3; --ink-2: #B5C0B8; --ink-3: #93A098;
     --rule: #2A3530; --rule-strong: #3F4C45; --accent: #92B8F0; --accent-hover: #B3CEF5; --accent-ink: #0C1A2D; --accent-soft: #1D2D44;
     --margin: #D9645C; --hi: #5B5220; --hi-ink: #FFF5C4; --ok: #72CB93; --ok-soft: #173222; --warn: #E6B657; --warn-soft: #3A2D10;
-    --bad: #F08B81; --bad-soft: #3E1B17; --shadow: 0 1px 0 rgba(0, 0, 0, .3); color-scheme: dark;
+    --bad: #F08B81; --bad-soft: #3E1B17; --shadow: 0 1px 0 rgba(0, 0, 0, .3); --stamp-blend: screen; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #0F1411; --sheet: #161D19; --sheet-2: #1C2520; --ink: #E2E9E3; --ink-2: #B5C0B8; --ink-3: #93A098;
   --rule: #2A3530; --rule-strong: #3F4C45; --accent: #92B8F0; --accent-hover: #B3CEF5; --accent-ink: #0C1A2D; --accent-soft: #1D2D44;
   --margin: #D9645C; --hi: #5B5220; --hi-ink: #FFF5C4; --ok: #72CB93; --ok-soft: #173222; --warn: #E6B657; --warn-soft: #3A2D10;
-  --bad: #F08B81; --bad-soft: #3E1B17; --shadow: 0 1px 0 rgba(0, 0, 0, .3); color-scheme: dark;
+  --bad: #F08B81; --bad-soft: #3E1B17; --shadow: 0 1px 0 rgba(0, 0, 0, .3); --stamp-blend: screen; color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -76,6 +77,9 @@ button { cursor: pointer; }
 .mono { font-family: var(--font-mono); }
 .eyebrow { font: 500 11px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .num { font-variant-numeric: tabular-nums; }
+::selection { background: color-mix(in srgb, var(--hi) 80%, transparent); color: var(--hi-ink); }
+.ledger, .input { caret-color: var(--margin); }
+.fx-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* ---------- Top bar ---------- */
 .topbar {
@@ -136,7 +140,7 @@ button { cursor: pointer; }
 .field-tools { display: flex; align-items: center; gap: 8px; }
 .count { font: 500 11px var(--font-mono); color: var(--ink-3); }
 .count.over { color: var(--bad); }
-.tag { font: 500 10.5px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; padding: 2px 6px; border-radius: 3px; background: var(--warn-soft); color: var(--warn); }
+.tag { font: 500 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; padding: 2px 6px; border-radius: 3px; background: var(--warn-soft); color: var(--warn); }
 .ledger {
   width: 100%; resize: vertical; border: 1px solid var(--rule); border-radius: 4px;
   font: 400 13px/var(--line) var(--font-body); color: var(--ink);
@@ -237,7 +241,7 @@ button { cursor: pointer; }
 .meter { position: relative; height: 12px; border-radius: 2px; background: var(--sheet-2); border: 1px solid var(--rule); }
 .meter .fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 1px; transition: width .5s ease; }
 .meter .tick { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
-.meter-scale { position: relative; height: 16px; font: 500 10.5px/16px var(--font-mono); color: var(--ink-3); }
+.meter-scale { position: relative; height: 16px; font: 500 11px/16px var(--font-mono); color: var(--ink-3); }
 .meter-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .meter-scale span.edge-l { transform: none; }
 .meter-scale span.edge-r { transform: translateX(-100%); }
@@ -271,7 +275,7 @@ button { cursor: pointer; }
 }
 .tab:hover { color: var(--ink); }
 .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
-.tab .badge { font: 600 10.5px/1 var(--font-mono); padding: 3px 5px; border-radius: 3px; background: var(--sheet-2); color: var(--ink-2); border: 1px solid var(--rule); }
+.tab .badge { font: 600 11px/1 var(--font-mono); padding: 3px 5px; border-radius: 3px; background: var(--sheet-2); color: var(--ink-2); border: 1px solid var(--rule); }
 .tab .badge.hot { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
 .panel { display: flex; flex-direction: column; gap: 16px; padding-top: 4px; min-width: 0; }
 
@@ -283,7 +287,7 @@ button { cursor: pointer; }
 /* Gates + tables */
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; min-width: 0; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-th { text-align: left; font: 500 10.5px/1.3 var(--font-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); padding: 6px 10px 8px; border-bottom: 1px solid var(--rule-strong); white-space: nowrap; }
+th { text-align: left; font: 500 11px/1.3 var(--font-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); padding: 6px 10px 8px; border-bottom: 1px solid var(--rule-strong); white-space: nowrap; }
 td { padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 13px; }
 tr:last-child td { border-bottom: 0; }
 td .sub { display: block; color: var(--ink-3); font-size: 12px; margin-top: 2px; }
@@ -314,7 +318,7 @@ td.nowrap { white-space: nowrap; }
   margin: 0; padding: 6px 0 6px 12px; border-left: 2px solid var(--rule-strong);
   font: italic 400 14px/1.5 var(--font-quote); color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; align-items: flex-start;
 }
-.quote .note { font: 500 10.5px/1.3 var(--font-mono); font-style: normal; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.quote .note { font: 500 11px/1.3 var(--font-mono); font-style: normal; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
 .quote.v-unverified { border-left-color: var(--bad); }
 .quote.v-close { border-left-color: var(--warn); }
 .note-muted { font-size: 12.5px; color: var(--ink-3); }
@@ -360,8 +364,19 @@ td.nowrap { white-space: nowrap; }
 .doc.hide-metric .m-metric { background: none; color: inherit; }
 .doc.hide-comp .m-comp { box-shadow: none; }
 .doc.hide-flag .m-flag { text-decoration: none; }
-.flash { animation: flash 1.6s ease-out 1; }
-@keyframes flash { 0%, 30% { outline: 3px solid var(--margin); outline-offset: 2px; } 100% { outline: 3px solid transparent; outline-offset: 2px; } }
+/* "Show in resume": a red-pen marker stroke sweeps across the line, holds, then lifts. */
+@property --mark-a { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+#evidenceDoc .flash {
+  background-image: linear-gradient(transparent 12%, color-mix(in srgb, var(--margin) var(--mark-a), transparent) 12%, color-mix(in srgb, var(--margin) var(--mark-a), transparent) 92%, transparent 92%);
+  background-repeat: no-repeat; background-size: 0% 100%;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  animation: marker-sweep 1.6s cubic-bezier(.16, 1, .3, 1) 1 both;
+}
+@keyframes marker-sweep {
+  0% { background-size: 0% 100%; --mark-a: 40%; }
+  30%, 78% { background-size: 100% 100%; --mark-a: 40%; }
+  100% { background-size: 100% 100%; --mark-a: 0%; }
+}
 .clean-note { font-size: 12.5px; color: var(--ink-3); }
 
 /* ---------- Rewrites ---------- */
@@ -427,10 +442,50 @@ textarea.input { font: 400 12px/1.5 var(--font-mono); min-height: 120px; resize:
 .overlay textarea { min-height: 260px; }
 
 .empty { text-align: center; padding: 40px 16px; color: var(--ink-3); display: flex; flex-direction: column; gap: 8px; align-items: center; }
-.empty strong { color: var(--ink); font-size: 15px; }
+.empty h2 { color: var(--ink); font-size: 15px; font-weight: 700; }
+
+/* ---------- Ink & stamp: the verdict lands like a rubber stamp on the ledger ---------- */
+.score-col { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.stamp {
+  --stamp: var(--ink-2);
+  margin: 18px 0 4px 3px; max-width: 100%;
+  display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 7px 12px 6px; border: 2.5px solid var(--stamp); border-radius: 5px;
+  outline: 1px solid var(--stamp); outline-offset: 2px;
+  color: var(--stamp); text-align: center;
+  rotate: -5deg; filter: url(#ink); mix-blend-mode: var(--stamp-blend);
+}
+.stamp .st-main { font: 800 18px/1 var(--font-display); font-variation-settings: 'wdth' 125; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.stamp .st-sub { font: 600 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+.stamp.t-pass { --stamp: var(--ok); }
+.stamp.t-accent { --stamp: var(--accent); }
+.stamp.t-review { --stamp: var(--warn); }
+.stamp.t-fail { --stamp: var(--bad); }
+
+/* One authored moment, played only when the user asks for an evaluation:
+   the meter and pillar bars are ruled in like ink, the score rolls up (JS),
+   then the stamp drops, hits, and the sheet takes the blow. */
+@media (prefers-reduced-motion: no-preference) {
+  .verdict.inking .meter .fill { animation: ink-rule .8s cubic-bezier(.16, 1, .3, 1) both; }
+  .verdict.inking .contrib-seg .bar i:not(.ai) { animation: ink-rule .6s cubic-bezier(.16, 1, .3, 1) .2s both; }
+  .verdict.inking .contrib-seg:nth-child(2) .bar i:not(.ai) { animation-delay: .3s; }
+  .verdict.inking .contrib-seg:nth-child(3) .bar i:not(.ai) { animation-delay: .4s; }
+  .verdict.inking .contrib-seg:nth-child(4) .bar i:not(.ai) { animation-delay: .5s; }
+  .verdict.inking .contrib-seg:nth-child(5) .bar i:not(.ai) { animation-delay: .6s; }
+  .verdict.inking .stamp { animation: stamp-land .4s .9s both; }
+  .verdict.inking { animation: paper-jolt .32s cubic-bezier(.16, 1, .3, 1) 1.14s; }
+}
+@keyframes ink-rule { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes stamp-land {
+  0% { opacity: 0; scale: 1.75; translate: 0 -12px; rotate: -15deg; box-shadow: 0 20px 24px -10px rgba(23, 32, 27, .3); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  60% { opacity: 1; scale: .94; translate: 0 0; rotate: -4deg; box-shadow: 0 1px 1px 0 rgba(23, 32, 27, .12); animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+  100% { opacity: 1; scale: 1; translate: 0 0; rotate: -5deg; box-shadow: 0 0 0 0 rgba(23, 32, 27, 0); }
+}
+@keyframes paper-jolt { 0% { translate: 0 0; } 25% { translate: 0 2px; } 100% { translate: 0 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  #evidenceDoc .flash { background-size: 100% 100%; --mark-a: 40%; }
 }
 
 /* ---------- Print (standalone build) ---------- */
@@ -456,7 +511,7 @@ textarea.input { font: 400 12px/1.5 var(--font-mono); min-height: 120px; resize:
   table.stack tr { padding: 10px 0; border-bottom: 1px solid var(--rule); }
   table.stack tr:last-child { border-bottom: 0; }
   table.stack td { border: 0; padding: 3px 0; white-space: normal; }
-  table.stack td::before { content: attr(data-label); display: block; font: 500 10px/1.7 var(--font-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+  table.stack td::before { content: attr(data-label); display: block; font: 500 11px/1.7 var(--font-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
   table.stack td[data-label=""]::before, table.stack td:first-child::before { display: none; }
   table.stack td:first-child { font-weight: 600; }
   .edit-table.stack td:last-child { text-align: right; }
@@ -474,6 +529,16 @@ textarea.input { font: 400 12px/1.5 var(--font-mono); min-height: 120px; resize:
 </head>
 <body>
 <a class="skip" href="#results">Skip to results</a>
+<svg class="fx-defs" aria-hidden="true" focusable="false">
+  <!-- Rubber-stamp ink: roughened edges plus a few pores where the ink did not take. -->
+  <filter id="ink" x="-20%" y="-30%" width="140%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4" result="speck"/>
+    <feColorMatrix in="speck" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.1" result="pores"/>
+    <feComposite in="rough" in2="pores" operator="in"/>
+  </filter>
+</svg>
 <header class="topbar">
   <div class="brand">
     <span class="mark" aria-hidden="true">V</span>
@@ -543,7 +608,7 @@ textarea.input { font: 400 12px/1.5 var(--font-mono); min-height: 120px; resize:
       <button type="button" class="btn btn-ghost btn-small" id="rerunBtn">Re-run evaluation</button>
     </div>
     <div class="sheet verdict" id="verdict">
-      <div class="empty"><strong id="resultsTitle">No evaluation yet</strong><span>Paste a job description and a resume, then choose Evaluate candidate.</span></div>
+      <div class="empty"><h2 id="resultsTitle">No evaluation yet</h2><span>Paste a job description and a resume, then choose Evaluate candidate.</span></div>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Result views" id="tabs">
@@ -2799,6 +2864,31 @@ textarea.input { font: 400 12px/1.5 var(--font-mono); min-height: 120px; resize:
   const MATCH = { exact: 'Exact', stem: 'Same stem', variant: 'Variant', synonym: 'Synonym', fuzzy: 'Fuzzy' };
   const SEV = { high: ['!', 'High', 't-fail'], medium: ['!', 'Medium', 't-review'], low: ['\u00b7', 'Low', 't-mute'] };
   const TONE = { pass: 't-pass', accent: 't-accent', review: 't-review', fail: 't-fail' };
+  // Stamp wording per verdict tier: [big line, small line]. The full tier label is still read to screen readers.
+  const STAMP = { advance: ['Advance', 'to interview'], consider: ['Phone screen', ''], pipeline: ['Hold', 'for pipeline'], decline: ['Not aligned', ''], hold: ['Hold', 'gate not met'], review: ['Review', 'integrity flag'] };
+
+  /* Ink & stamp: plays once when the user asks for an evaluation, never on live re-scoring while typing. */
+  let inkNext = false, inkTok = 0, rollId = 0;
+  function cancelRoll() { if (rollId) cancelAnimationFrame(rollId); rollId = 0; }
+  function inkIn(v, to) {
+    const tok = ++inkTok;
+    void v.offsetWidth;
+    v.classList.add('inking');
+    const num = v.querySelector('.score-num');
+    const node = num && num.firstChild;
+    if (node && node.nodeType === 3) {
+      const t0 = performance.now(), dur = 950;
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+        node.nodeValue = String(Math.round(to * e));
+        rollId = p < 1 ? requestAnimationFrame(step) : 0;
+      };
+      node.nodeValue = '0';
+      rollId = requestAnimationFrame(step);
+    }
+    setTimeout(() => { if (tok === inkTok) v.classList.remove('inking'); }, 1600);
+  }
   function chip(icon, label, cls, title) { return h('span', { class: 'chip ' + (cls || ''), title: title || null }, icon ? h('span', { class: 'ic', 'aria-hidden': 'true' }, icon) : null, label); }
   function statusChip(s) { const d = STATUS[s] || ['', s, 't-mute']; return chip(d[0], d[1], d[2]); }
   function importance(w) {
@@ -2912,6 +3002,7 @@ textarea.input { font: 400 12px/1.5 var(--font-mono); min-height: 120px; resize:
     if (state.ai && state.ai.inputHash !== h0) state.ai = null;
     state.inputHash = h0;
     $('#staleBanner').hidden = true;
+    inkNext = !opts.quiet && !reduceMotion();
     renderAll();
     if (!opts.quiet) announce('Evaluation complete. Composite ' + state.result.composite + ' out of 100. ' + state.result.tier.label + '.');
     if (opts.scroll && window.matchMedia('(max-width: 1079px)').matches) {
@@ -2938,9 +3029,14 @@ textarea.input { font: 400 12px/1.5 var(--font-mono); min-height: 120px; resize:
   function renderVerdict() {
     const v = $('#verdict');
     clear(v);
+    const ink = inkNext;
+    inkNext = false;
+    inkTok++;
+    cancelRoll();
+    v.classList.remove('inking');
     const r = state.result;
     if (!r) {
-      append(v, h('div', { class: 'empty' }, h('strong', { id: 'resultsTitle' }, 'No evaluation yet'), h('span', null, 'Paste a job description and a resume, then choose Evaluate candidate.')));
+      append(v, h('div', { class: 'empty' }, h('h2', { id: 'resultsTitle' }, 'No evaluation yet'), h('span', null, 'Paste a job description and a resume, then choose Evaluate candidate.')));
       return;
     }
     const T = state.rubric.thresholds;
@@ -2950,15 +3046,20 @@ textarea.input { font: 400 12px/1.5 var(--font-mono); min-height: 120px; resize:
     else if (gs.status === 'fail') gateChip = chip('\u2715', 'Required gate not met', 't-fail');
     else if (gs.status === 'review') gateChip = chip('?', 'Verify gates', 't-review');
     else gateChip = chip('', 'No hard gates found', 't-mute');
-    const tierChip = chip(r.tier.tone === 'pass' ? '\u2713' : r.tier.tone === 'fail' ? '\u2715' : '!', r.tier.label, TONE[r.tier.tone] || 't-mute', r.tier.scoreTier ? 'Score alone suggests: ' + r.tier.scoreTier : null);
+    const st = STAMP[r.tier.id] || [r.tier.label, ''];
+    const stamp = h('p', { class: 'stamp ' + (TONE[r.tier.tone] || 't-mute'), title: r.tier.scoreTier ? 'Score alone suggests: ' + r.tier.scoreTier : null },
+      h('span', { class: 'sr-only' }, 'Verdict: ' + r.tier.label),
+      h('span', { class: 'st-main', 'aria-hidden': 'true' }, st[0]),
+      st[1] ? h('span', { class: 'st-sub', 'aria-hidden': 'true' }, st[1]) : null);
     const confChip = chip('', 'Parse confidence: ' + r.resume.confidence, r.resume.confidence === 'Low' ? 't-review' : 't-mute');
     const who = r.resume.name || 'Candidate';
     const top = h('div', { class: 'verdict-top' },
-      h('div', null,
+      h('div', { class: 'score-col' },
         h('div', { class: 'score-num' }, String(r.composite), h('small', null, '/100')),
-        h('p', { class: 'eyebrow score-cap' }, 'Composite score')),
+        h('p', { class: 'eyebrow score-cap' }, 'Composite score'),
+        stamp),
       h('div', { class: 'verdict-body' },
-        h('div', { class: 'chips' }, tierChip, gateChip, confChip, state.ai && state.ai.composite != null ? chip('', 'AI review: ' + state.ai.composite, 't-accent') : null),
+        h('div', { class: 'chips' }, gateChip, confChip, state.ai && state.ai.composite != null ? chip('', 'AI review: ' + state.ai.composite, 't-accent') : null),
         h('h2', { class: 'verdict-title', id: 'resultsTitle' }, who, h('span', { class: 'role' }, ' for ' + r.jd.title)),
         h('p', { class: 'verdict-text' }, r.verdict)),
       h('div', { class: 'verdict-actions' }, exportMenu()));
@@ -2987,6 +3088,7 @@ textarea.input { font: 400 12px/1.5 var(--font-mono); min-height: 120px; resize:
             ai != null ? h('i', { class: 'ai', style: { width: ai + '%' } }) : null));
       })));
     append(v, [top, meter, contrib]);
+    if (ink) inkIn(v, c);
   }
 
   /* ---------------- Export ---------------- */
