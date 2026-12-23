@@ -1,6 +1,8 @@
 # Veritas ATS Studio
 
-**A resume scorer that shows its work.** Paste a job description and a resume. Veritas builds a rubric from the job description, scores the resume against it, and points to the resume line behind each piece of evidence.
+**Make your resume earn the interview.** Paste in your resume and the job you want. Veritas scores the match out of 100, shows you where the points came from, finds what's missing and helps you fix the weak lines.
+
+It's for leaders and executives getting ready for a next move, and for recruiters coaching a strong candidate whose resume undersells them.
 
 ![Veritas scoring a fictional resume at 92 out of 100, with the points broken out by category](docs/screenshot.png)
 
@@ -18,13 +20,14 @@ Most resume scores are a number with no explanation. I spend my career asking wh
 | Scope and leadership | 25% | Team size, budget, title level and reach, compared with what the role asks for |
 | Narrative and signal | 20% | Length, structure, plain wording and strong verbs |
 
-You can edit the rubric. The **Method & lab** tab explains every rule and lets you test how two words match.
+The **Rewrites** tab reworks weak lines using your own words. It leaves a blank for any number it doesn't have, so it never invents one. You can also edit the rubric. The **Method & lab** tab explains every rule and lets you test how two words match.
 
 ## Try it
 
 1. Download `index.html` from this page.
 2. Open it in a browser. There's nothing to install.
-3. Pick one of the three samples and choose **Evaluate candidate**.
+3. Paste in your resume and a job description, or pick one of the three samples.
+4. Choose **Evaluate candidate**.
 
 The people and companies in the samples are fictional.
 
@@ -34,7 +37,7 @@ Scoring runs in your browser, and the resume stays on the page. The optional AI 
 
 ## What it isn't
 
-This is a working prototype. It hasn't been validated for hiring decisions or tested for bias, so please don't use it to screen real candidates. It works best as a way to see how a rubric turns into a score.
+This is a working prototype. It hasn't been validated for hiring decisions or tested for bias, so please don't use it to screen real candidates. It's built to help people improve their own resumes, and a high score isn't a promise of an interview.
 
 ## Built with
 
